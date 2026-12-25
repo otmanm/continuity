@@ -8,8 +8,8 @@ When you work with an AI coding tool such as Claude Code or Codex, every convers
 
 continuity is a plugin that fixes this. It has two halves:
 
-1. **Seven small Python scripts.** They read the raw file and sort every line into a fixed list of classes: typed by you, a card you answered, a slash command, text the tool injected, a summary the AI wrote, and so on. They do this the same way every time.
-2. **Four skills.** A skill is a page of instructions the AI reads before a task. The four skills tell the AI how to write a checkpoint, a conversation record, a closeout review of your decision files, and a handoff for the next session.
+1. **Ten small Python scripts.** They read the raw file and sort every line into a fixed list of classes: typed by you, a card you answered, a slash command, text the tool injected, a summary the AI wrote, and so on. They do this the same way every time.
+2. **Five skills.** A skill is a page of instructions the AI reads before a task. The skills tell the AI how to write a checkpoint, a conversation record, a closeout review of your decision files, a list of the requests that are still unfinished, and a handoff for the next session.
 
 **Analogy.** Think of a court reporter and a lawyer. The court reporter types exactly who said what, word for word, and never interprets. The lawyer reads that transcript and argues about what it means. In continuity, the scripts are the court reporter and the AI is the lawyer. The judge, who decides, is you.
 
@@ -77,9 +77,9 @@ The scripts are the same for Claude Code and for Codex. Only the skill texts dif
 
 **A new misheard word.** If voice dictation turns a word into another one, add the pair to `VOICE_MISHEARD` in `scripts/list_inputs.py`, for example `"clothes": "Claude"`. Write down where you saw it, so the next person knows it is real.
 
-**A fifth skill.** Create `skills/<name>/SKILL.md` with a short front matter block (`name` and `description`) and the workflow. If it needs facts from the session file, call an existing script instead of asking the AI to count or quote by hand. Then write the Codex copy in `codex/skills/<name>/SKILL.md`, with `<PLUGIN_ROOT>` in place of `${CLAUDE_PLUGIN_ROOT}`, add a row to the README skills table, and add a line to `CHANGELOG.md`.
+**Another skill.** Create `skills/<name>/SKILL.md` with a short front matter block (`name` and `description`) and the workflow. If it needs facts from the session file, call an existing script instead of asking the AI to count or quote by hand. Then write the Codex copy in `codex/skills/<name>/SKILL.md`, with `<PLUGIN_ROOT>` in place of `${CLAUDE_PLUGIN_ROOT}`, add a row to the README skills table, and add a line to `CHANGELOG.md`.
 
-**A new harness mirror.** For a third tool, add a folder such as `<tool>/skills/` holding copies of the four skills, with the plugin path written the way that tool expects. Check whether the scripts can read that tool's session files. If they cannot, the script that reads raw files needs a new reader and rules, and the example needs a session from that tool.
+**A new harness mirror.** For a third tool, add a folder such as `<tool>/skills/` holding copies of the five skills, with the plugin path written the way that tool expects. Check whether the scripts can read that tool's session files. If they cannot, the script that reads raw files needs a new reader and rules, and the example needs a session from that tool.
 
 ## GAPS
 

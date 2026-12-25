@@ -2,6 +2,12 @@
 
 Newest first. Dates are in the format YYYY-MM-DD.
 
+## 0.2.2 (2026-12-25)
+
+New skill `missed-instructions`, an early version: an independent subagent lists every request of the session that is still unfinished. New scripts `postmortem_prepare.py`, `mi_change_check.py` and `codex_transcript.py`, with 35 tests. No change to the other four skills.
+
+Security fix in `make_record.py` 1.2.1: an API key at the start of a line inside a tool call was not redacted in the record. Records made with earlier versions may contain such keys; check them before sharing.
+
 ## 0.2.1 (2026-10-25)
 
 README and TESTED.md only, no change to skills or scripts. Removes the install note from the private phase, and states that the planned fifth skill (verification, drift detection, replay) is not built. Fixes a pointer in `session_metrics.py` to a METHOD.md file that is not in this repository. Adds TESTED.md with the first clean install test.

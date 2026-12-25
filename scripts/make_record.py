@@ -33,17 +33,20 @@ Prints one JSON line of counts to stdout (for the tests).
 """
 import hashlib, json, re, sys, os
 
-VERSION = "1.2.0"  # 1.2.0 (2026-10-06): G9b Codex injected user role messages headed INJECTED (HARNESS)
+VERSION = "1.2.1"
+# 1.2.0 (2026-10-06): G9b Codex injected user role messages headed INJECTED (HARNESS)
 # 1.1.0 (2026-10-06): D1 AI authored user lines labelled, G5 multi file record
 # 1.0.1 (2026-10-06): signed URL signatures redacted
 BLOB_KEYS = {"data", "encrypted_content", "signature"}
+# 1.2.1: a key also starts right after an escaped line break, tab or \u code, as in the JSON text of a tool call.
+START = r"(?:\b|(?<=\\[nrtbf])|(?<=\\u[0-9a-fA-F]{4}))"
 SECRETS = [
-    ("anthropic_or_openai_key", re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}")),
-    ("github_token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}")),
-    ("slack_token", re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}")),
-    ("aws_key_id", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
-    ("bearer", re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._\-]{20,}")),
-    ("signed_url", re.compile(r"\bsig=[0-9a-f]{20,}")),  # 1.0.1: signed link signatures seen in a real session file
+    ("anthropic_or_openai_key", re.compile(START + r"sk-[A-Za-z0-9_\-]{20,}")),
+    ("github_token", re.compile(START + r"(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|" + START + r"github_pat_[A-Za-z0-9_]{20,}")),
+    ("slack_token", re.compile(START + r"xox[abprs]-[A-Za-z0-9\-]{10,}")),
+    ("aws_key_id", re.compile(START + r"AKIA[0-9A-Z]{16}\b")),
+    ("bearer", re.compile(r"(?i)" + START + r"bearer\s+[A-Za-z0-9._\-]{20,}")),
+    ("signed_url", re.compile(START + r"sig=[0-9a-f]{20,}")),  # 1.0.1: signed link signatures seen in a real session file
 ]
 COUNT = {"lines": 0, "user_text": 0, "assistant_text": 0, "thinking": 0,
          "tool_use": 0, "tool_result": 0, "raw_dump": 0, "blobs": 0, "redactions": 0,
